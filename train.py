@@ -11,3 +11,7 @@ KEY = "Molecule ChEMBL ID"
 TARGET = "pChEMBL Value"
 
 
+def load():
+    return [pd.read_csv("data/"+f+".csv") for f in ("train","test","sample_submissiion")]
+
+
