@@ -15,3 +15,10 @@ def load():
     return [pd.read_csv("data/"+f+".csv") for f in ("train","test","sample_submissiion")]
 
 
+def groups(frame):
+    a = pd.factorize(frame[KEY])[0]
+    b = pd.factorize(frame.Smiles)[0] + a.max()+1
+    graph = coo_matrix((np.ones(len(a)), (a,b)), shape=(b.max()+1,)*2)
+    return connected_components(graph, directed=False)[1][a]
+
+
