@@ -26,3 +26,7 @@ def partitions(frame):
     return GroupKFold(5).split(frame, groups=groups(frame))
 
 
+def vectorize(low, high):
+    return TfidfVectorizer(analyzer="char", lowercase=False, ngram_range=(low,high), sublinear_tf=True)
+
+
