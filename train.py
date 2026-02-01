@@ -22,3 +22,7 @@ def groups(frame):
     return connected_components(graph, directed=False)[1][a]
 
 
+def partitions(frame):
+    return GroupKFold(5).split(frame, groups=groups(frame))
+
+
