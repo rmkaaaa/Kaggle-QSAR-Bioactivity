@@ -30,3 +30,10 @@ def vectorize(low, high):
     return TfidfVectorizer(analyzer="char", lowercase=False, ngram_range=(low,high), sublinear_tf=True)
 
 
+def estimate(a, b, low, high, alpha):
+    vector = vectorize(low, high)
+    x = vector.fit_transform(a.Smiles)
+    model = Ridge(alpha=alpha,solver="lsqr")
+    return model.fit(x,a[TARGET]).predict(vector.transform(b.Smiles))
+
+
