@@ -37,3 +37,9 @@ def estimate(a, b, low, high, alpha):
     return model.fit(x,a[TARGET]).predict(vector.transform(b.Smiles))
 
 
+def candidates(a,b):
+    short = estimate(a,b,2,4,1)
+    long = estimate(a,b,3,7,.1)
+    return pd.DataFrame(dict(mean=a[TARGET].mean(),short=short,long=long,blend=.25*short+.75*long), index=b.index)
+
+
