@@ -47,3 +47,8 @@ def validate(frame):
     return pd.concat([candidates(frame.iloc[i],frame.iloc[j]) for i,j in partitions(frame)]).sort_index()
 
 
+def summarize(y, predictions):
+    return pd.DataFrame({name:dict(r2=r2_score(y,p),rmse=np.sqrt(mean_squared_error(y,p)))
+                         for name,p in predictions.items()}).T
+
+
