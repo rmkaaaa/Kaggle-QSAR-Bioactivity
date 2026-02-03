@@ -43,3 +43,7 @@ def candidates(a,b):
     return pd.DataFrame(dict(mean=a[TARGET].mean(),short=short,long=long,blend=.25*short+.75*long), index=b.index)
 
 
+def validate(frame):
+    return pd.concat([candidates(frame.iloc[i],frame.iloc[j]) for i,j in partitions(frame)]).sort_index()
+
+
