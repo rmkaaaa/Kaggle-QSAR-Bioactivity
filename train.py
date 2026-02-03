@@ -52,3 +52,9 @@ def summarize(y, predictions):
                          for name,p in predictions.items()}).T
 
 
+def export(sample, test, predictions):
+    assert test[KEY].equals(sample[KEY]) and np.isfinite(predictions).all()
+    sample[TARGET] = predictions
+    sample.to_csv("submission.csv",index=False)
+
+
