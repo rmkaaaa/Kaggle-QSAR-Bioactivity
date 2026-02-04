@@ -58,3 +58,10 @@ def export(sample, test, predictions):
     sample.to_csv("submission.csv",index=False)
 
 
+def main():
+    train,test,sample = load()
+    scores = summarize(train[TARGET],validate(train))
+    scores.to_csv("scores.csv")
+    export(sample,test,candidates(train,test)[scores.r2.idxmax()])
+
+
