@@ -1,0 +1,12 @@
+import unittest
+import train as t
+import numpy as np
+import pandas as pd
+
+
+class Checks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.a, cls.b, cls.sample = t.load()
+        cls.out = pd.read_csv("submission.csv")
+        cls.scores = pd.read_csv("scores.csv", index_col=0)
