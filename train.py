@@ -65,3 +65,5 @@ def main():
     export(sample,test,candidates(train,test)[scores.r2.idxmax()])
 
 
+if __name__ == "__main__":
+    main()
