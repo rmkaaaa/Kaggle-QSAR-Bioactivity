@@ -13,3 +13,6 @@ class Checks(unittest.TestCase):
 
     def test_schema(self):
         self.assertTrue(self.sample.columns.equals(self.out.columns))
+
+    def test_order(self):
+        self.assertTrue(self.sample.iloc[:,0].equals(self.out.iloc[:,0]))
