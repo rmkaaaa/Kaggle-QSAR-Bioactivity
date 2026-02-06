@@ -10,3 +10,6 @@ class Checks(unittest.TestCase):
         cls.a, cls.b, cls.sample = t.load()
         cls.out = pd.read_csv("submission.csv")
         cls.scores = pd.read_csv("scores.csv", index_col=0)
+
+    def test_schema(self):
+        self.assertTrue(self.sample.columns.equals(self.out.columns))
