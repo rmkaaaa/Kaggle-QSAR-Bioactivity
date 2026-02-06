@@ -16,3 +16,6 @@ class Checks(unittest.TestCase):
 
     def test_order(self):
         self.assertTrue(self.sample.iloc[:,0].equals(self.out.iloc[:,0]))
+
+    def test_complete(self):
+        self.assertTrue(not self.out.isna().any().any())
