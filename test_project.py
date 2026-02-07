@@ -22,3 +22,6 @@ class Checks(unittest.TestCase):
 
     def test_finite_predictions(self):
         self.assertTrue(np.isfinite(self.out.iloc[:,1:]).all().all())
+
+    def test_finite_scores(self):
+        self.assertTrue(np.isfinite(self.scores).all().all())
