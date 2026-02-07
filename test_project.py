@@ -25,3 +25,6 @@ class Checks(unittest.TestCase):
 
     def test_finite_scores(self):
         self.assertTrue(np.isfinite(self.scores).all().all())
+
+    def test_distinct_models(self):
+        self.assertTrue(self.scores.index.is_unique)
