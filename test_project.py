@@ -19,3 +19,6 @@ class Checks(unittest.TestCase):
 
     def test_complete(self):
         self.assertTrue(not self.out.isna().any().any())
+
+    def test_finite_predictions(self):
+        self.assertTrue(np.isfinite(self.out.iloc[:,1:]).all().all())
