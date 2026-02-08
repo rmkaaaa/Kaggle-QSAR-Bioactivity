@@ -31,3 +31,6 @@ class Checks(unittest.TestCase):
 
     def test_coverage(self):
         self.assertTrue(len(self.sample)>0 and len(self.a)>0)
+
+    def test_multiple_candidates(self):
+        self.assertTrue(len(self.scores)>=4)
