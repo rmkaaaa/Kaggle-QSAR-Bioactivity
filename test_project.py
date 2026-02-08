@@ -28,3 +28,6 @@ class Checks(unittest.TestCase):
 
     def test_distinct_models(self):
         self.assertTrue(self.scores.index.is_unique)
+
+    def test_coverage(self):
+        self.assertTrue(len(self.sample)>0 and len(self.a)>0)
