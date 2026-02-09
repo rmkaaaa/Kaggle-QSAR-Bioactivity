@@ -40,3 +40,6 @@ class Checks(unittest.TestCase):
 
     def test_validation_coverage(self):
         self.assertTrue(sorted(np.concatenate([j for i,j in t.partitions(self.a)]))==list(range(len(self.a))))
+
+    def test_test_size(self):
+        self.assertTrue(len(self.b)==len(self.sample))
