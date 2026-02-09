@@ -34,3 +34,6 @@ class Checks(unittest.TestCase):
 
     def test_multiple_candidates(self):
         self.assertTrue(len(self.scores)>=4)
+
+    def test_fold_count(self):
+        self.assertTrue(len(list(t.partitions(self.a)))==5)
