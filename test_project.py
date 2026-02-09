@@ -37,3 +37,6 @@ class Checks(unittest.TestCase):
 
     def test_fold_count(self):
         self.assertTrue(len(list(t.partitions(self.a)))==5)
+
+    def test_validation_coverage(self):
+        self.assertTrue(sorted(np.concatenate([j for i,j in t.partitions(self.a)]))==list(range(len(self.a))))
