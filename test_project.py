@@ -49,3 +49,6 @@ class Checks(unittest.TestCase):
 
     def test_id_split(self):
         self.assertTrue(all(set(self.a[t.KEY].iloc[i]).isdisjoint(self.a[t.KEY].iloc[j]) for i,j in t.partitions(self.a)))
+
+    def test_case(self):
+        self.assertTrue(not t.vectorize(2,4).lowercase)
