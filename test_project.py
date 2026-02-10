@@ -43,3 +43,6 @@ class Checks(unittest.TestCase):
 
     def test_test_size(self):
         self.assertTrue(len(self.b)==len(self.sample))
+
+    def test_string_split(self):
+        self.assertTrue(all(set(self.a.Smiles.iloc[i]).isdisjoint(self.a.Smiles.iloc[j]) for i,j in t.partitions(self.a)))
