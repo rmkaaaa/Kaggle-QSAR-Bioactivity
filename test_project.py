@@ -46,3 +46,6 @@ class Checks(unittest.TestCase):
 
     def test_string_split(self):
         self.assertTrue(all(set(self.a.Smiles.iloc[i]).isdisjoint(self.a.Smiles.iloc[j]) for i,j in t.partitions(self.a)))
+
+    def test_id_split(self):
+        self.assertTrue(all(set(self.a[t.KEY].iloc[i]).isdisjoint(self.a[t.KEY].iloc[j]) for i,j in t.partitions(self.a)))
