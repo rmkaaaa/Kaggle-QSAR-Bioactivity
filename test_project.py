@@ -52,3 +52,6 @@ class Checks(unittest.TestCase):
 
     def test_case(self):
         self.assertTrue(not t.vectorize(2,4).lowercase)
+
+    def test_error_scale(self):
+        self.assertTrue((self.scores.rmse>=0).all())
