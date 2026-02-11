@@ -55,3 +55,6 @@ class Checks(unittest.TestCase):
 
     def test_error_scale(self):
         self.assertTrue((self.scores.rmse>=0).all())
+
+    def test_labels(self):
+        self.assertTrue(t.TARGET not in self.b)
