@@ -19,4 +19,8 @@ Five folds keep shared identifiers and identical strings together via connected 
 | long | 0.534890 | 0.787907 |
 | blend | 0.551934 | 0.773336 |
 
+## Selection
+
+Selected **blend** by r2. The blend gave 0.552 pooled R² versus 0.535 for longer windows alone. The sample filename follows the spelling in the archive.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2026 study schedule.
